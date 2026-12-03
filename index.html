@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>अपना ऑर्डर कन्फर्म करें — 100% Cash on Delivery</title>
 <meta name="description" content="100% Cash on Delivery — अभी ₹0 देना है! पार्सल घर आने पर नकद पैसे दें। तेज़ और गुप्त पैकेजिंग।">
-<!-- WhatsApp Preview OG Tags -->
 <meta property="og:title" content="✅ अपना ऑर्डर कन्फर्म करें — 100% Cash on Delivery">
 <meta property="og:description" content="अभी ₹0 देना है! पहले पार्सल हाथ में लें, फिर पैसे दें। सुरक्षित और गुप्त पैकेजिंग।">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js?v=2"></script>
 <style>
 :root{
   --g:#15803d; --gd:#0f5132; --gl:#ecfdf5; --g2:#22c55e;
@@ -24,7 +24,6 @@ html,body{
   padding-bottom:84px;
 }
 
-/* TOP PROGRESS STRIP */
 .top-strip{
   background:var(--navy);color:#fff;padding:10px 14px;
   display:flex;align-items:center;justify-content:center;gap:10px;
@@ -39,7 +38,6 @@ html,body{
 
 .wrap{max-width:480px;margin:0 auto;padding:12px 12px 24px}
 
-/* ZERO RISK COD BANNER */
 .cod-hero{
   background:linear-gradient(135deg,#065f46,#15803d);color:#fff;
   border-radius:14px;padding:14px 16px;margin-bottom:12px;
@@ -57,7 +55,6 @@ html,body{
 .cod-title{font-size:16px;font-weight:800;margin-top:9px;line-height:1.35}
 .cod-sub{font-size:12px;opacity:.92;margin-top:3px;line-height:1.4}
 
-/* FOMO URGENCY CARD */
 .fomo-box{
   background:#fff;border:1px solid #fed7aa;border-radius:12px;
   padding:11px 13px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.03);
@@ -66,19 +63,23 @@ html,body{
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:pulse 1.2s infinite}
 .timer-badge{
   background:#fee2e2;color:var(--red);padding:2px 8px;border-radius:6px;
-  font-weight:800;font-variant-numeric:tabular-nums;font-size:13px;
+  font-weight:800;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;
 }
-.stock-wrap{margin-top:9px;padding-top:8px;border-top:1px dashed #fed7aa}
+.viewers-line{
+  margin-top:7px;font-size:11.5px;color:#475569;font-weight:600;
+  display:flex;align-items:center;gap:6px;
+}
+.v-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block;animation:pulse 1.6s infinite}
+.stock-wrap{margin-top:8px;padding-top:8px;border-top:1px dashed #fed7aa}
 .stock-txt{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px}
 .stock-txt b{color:var(--red)}
 .stock-bar{height:7px;background:#f1f5f9;border-radius:10px;overflow:hidden}
-.stock-fill{height:100%;width:34%;background:linear-gradient(90deg,#ef4444,#f97316);border-radius:10px;transition:width .8s ease}
+.stock-fill{height:100%;width:35%;background:linear-gradient(90deg,#ef4444,#f97316);border-radius:10px;transition:width .8s ease}
 .deliv-line{
   margin-top:8px;font-size:12px;color:var(--gd);background:var(--gl);
   padding:6px 10px;border-radius:8px;font-weight:600;display:flex;align-items:center;gap:6px;
 }
 
-/* FORM CARD */
 .card{
   background:#fff;border-radius:16px;padding:16px 14px;margin-bottom:12px;
   border:1px solid var(--bdr);box-shadow:0 4px 16px rgba(15,23,42,.04);
@@ -101,6 +102,7 @@ input{
 }
 input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(21,128,61,.12)}
 input.valid{border-color:var(--g2);background:#f7fef9}
+input.bad{border-color:var(--red);background:#fef2f2}
 input::placeholder{color:#94a3b8;font-size:14px}
 .tick-ico{
   position:absolute;right:11px;top:50%;transform:translateY(-50%) scale(0);
@@ -109,10 +111,9 @@ input::placeholder{color:#94a3b8;font-size:14px}
   transition:transform .25s cubic-bezier(.175,.885,.32,1.275);pointer-events:none;
 }
 .tick-ico.show{transform:translateY(-50%) scale(1)}
-.hint{font-size:12px;margin-top:4px;font-weight:600;min-height:16px}
-.hint.ok{color:var(--g)}.hint.warn{color:var(--amb)}.hint.load{color:#64748b}
+.hint{font-size:11.5px;margin-top:4px;font-weight:600;min-height:15px}
+.hint.ok{color:var(--g)}.hint.warn{color:var(--amb)}.hint.err{color:var(--red)}.hint.load{color:#64748b}
 
-/* QTY & COD BOX */
 .summary-box{
   background:#f8fafc;border:1.5px solid var(--bdr);border-radius:12px;padding:12px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;
@@ -131,7 +132,6 @@ input::placeholder{color:#94a3b8;font-size:14px}
 .pay-s{font-size:11.5px;color:#166534;margin-top:1px}
 .pay-amt{font-size:18px;font-weight:800;color:var(--gd)}
 
-/* TRUST BADGES */
 .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .t-item{
   background:#fff;border:1px solid var(--bdr);border-radius:11px;padding:10px 6px;
@@ -139,7 +139,6 @@ input::placeholder{color:#94a3b8;font-size:14px}
 }
 .t-ico{font-size:20px;display:block;margin-bottom:4px}
 
-/* PRIMARY SHIMMER BUTTON */
 .cta-btn{
   width:100%;padding:15px 16px;background:linear-gradient(135deg,#16a34a,#15803d);
   color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;
@@ -157,7 +156,6 @@ input::placeholder{color:#94a3b8;font-size:14px}
 .cta-btn:disabled{background:#94a3b8;box-shadow:none;cursor:not-allowed}
 .cta-btn:disabled::after{display:none}
 
-/* STICKY MOBILE BAR */
 .sticky-bar{
   position:fixed;bottom:0;left:0;right:0;background:#fff;
   border-top:1px solid var(--bdr);padding:10px 14px;z-index:90;
@@ -166,11 +164,10 @@ input::placeholder{color:#94a3b8;font-size:14px}
 }
 .sticky-in{max-width:480px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .st-price{line-height:1.15}
-.st-lbl{font-size:11px;color:var(--mut);font-weight:600}
+.st-lbl{font-size:10.5px;color:var(--red);font-weight:700}
 .st-val{font-size:19px;font-weight:800;color:var(--gd)}
 .st-btn{flex:1;padding:12px 14px;min-height:46px;font-size:15px}
 
-/* LIVE FOMO TOAST (NON-REPEATING) */
 .fomo-toast{
   position:fixed;bottom:78px;left:12px;right:12px;max-width:360px;margin:0 auto;
   background:#fff;border:1px solid #cbd5e1;border-left:4px solid var(--g2);
@@ -187,13 +184,11 @@ input::placeholder{color:#94a3b8;font-size:14px}
 .ft-txt{font-size:12.5px;line-height:1.35;color:var(--txt)}
 .ft-time{font-size:11px;color:var(--g);font-weight:700;margin-top:2px}
 
-/* INVALID LINK / ERROR SCREEN */
 .center-card{
   background:#fff;border-radius:18px;padding:30px 22px;text-align:center;
   border:1px solid var(--bdr);margin-top:32px;box-shadow:0 8px 24px rgba(15,23,42,.06);
 }
 
-/* SUCCESS CELEBRATION SCREEN */
 #s-success{display:none}
 .svg-tick{width:76px;height:76px;margin:0 auto 14px;display:block}
 .svg-circle{stroke:var(--g2);stroke-width:3;fill:#ecfdf5;stroke-dasharray:166;stroke-dashoffset:166;animation:stroke .6s cubic-bezier(.65,0,.45,1) forwards}
@@ -215,7 +210,6 @@ input::placeholder{color:#94a3b8;font-size:14px}
   margin-top:10px;text-align:center;box-shadow:0 4px 14px rgba(37,211,102,.3);
 }
 
-/* ERROR MODAL */
 .modal{
   display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);
   backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center;padding:18px;
@@ -242,7 +236,6 @@ input::placeholder{color:#94a3b8;font-size:14px}
 </head>
 <body>
 
-<!-- TOP PROGRESS BAR -->
 <div class="top-strip">
   <span class="step-done">✓ प्रोडक्ट चुना गया</span>
   <span class="step-arr">→</span>
@@ -251,7 +244,7 @@ input::placeholder{color:#94a3b8;font-size:14px}
 
 <div class="wrap">
 
-  <!-- INVALID LINK VIEW (When opened without ?p=...) -->
+  <!-- INVALID LINK VIEW -->
   <div id="s-nolink" style="display:none">
     <div class="center-card">
       <div style="font-size:48px;margin-bottom:10px">📦</div>
@@ -262,23 +255,26 @@ input::placeholder{color:#94a3b8;font-size:14px}
     </div>
   </div>
 
-  <!-- MAIN ORDER FORM VIEW -->
+  <!-- MAIN FORM VIEW -->
   <div id="s-form">
-    <!-- Zero-Risk COD Hero -->
     <div class="cod-hero">
       <div class="cod-hero-top">
         <span class="cod-tag">🔒 100% Cash on Delivery</span>
         <span class="cod-price-pill" id="hero-price">₹699</span>
       </div>
-      <div class="cod-title" id="prod-title">अपना ऑर्डर कन्फर्म करें — अभी ₹0 देना है!</div>
+      <div class="cod-title">अपना ऑर्डर कन्फर्म करें — अभी ₹0 देना है!</div>
       <div class="cod-sub">पहले पार्सल हाथ में लें, चेक करें, फिर डिलीवरी बॉय को पैसे दें।</div>
     </div>
 
-    <!-- FOMO Urgency Box -->
+    <!-- PERSISTENT FOMO URGENCY BOX -->
     <div class="fomo-box">
-      <div class="fomo-row">
-        <span><span class="live-dot"></span>आज ही डिस्पैच के लिए समय बचा है:</span>
-        <span class="timer-badge" id="fomo-timer">11:58</span>
+      <div class="fomo-row" id="timer-row">
+        <span id="cutoff-label"><span class="live-dot"></span>आज ही डिस्पैच के लिए समय बचा है:</span>
+        <span class="timer-badge" id="fomo-timer">--:--</span>
+      </div>
+      <div class="viewers-line">
+        <span class="v-dot"></span>
+        <span>अभी <b id="live-viewers">18 लोग</b> अपना ऑर्डर बुक कर रहे हैं</span>
       </div>
       <div class="stock-wrap">
         <div class="stock-txt">
@@ -288,11 +284,11 @@ input::placeholder{color:#94a3b8;font-size:14px}
         <div class="stock-bar"><div class="stock-fill" id="stock-fill"></div></div>
       </div>
       <div class="deliv-line">
-        🚚 <span>आज ऑर्डर करें — <b id="est-date">4 दिन में</b> आपके घर फ्री डिलीवरी</span>
+        🚚 <span>आज ऑर्डर करें — <b id="est-date">4 दिन में</b> आपके घर तेज़ डिलीवरी</span>
       </div>
     </div>
 
-    <!-- Customer Details & Structured Address Form -->
+    <!-- CUSTOMER DETAILS & STRUCTURED ADDRESS -->
     <div class="card">
       <div class="card-h">📍 डिलीवरी का पूरा पता भरें</div>
 
@@ -310,6 +306,7 @@ input::placeholder{color:#94a3b8;font-size:14px}
           <input type="tel" id="c-phone" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel">
           <span class="tick-ico" id="tk-phone">✓</span>
         </div>
+        <div class="hint" id="ph-hint"></div>
       </div>
 
       <div class="fld-row">
@@ -352,13 +349,13 @@ input::placeholder{color:#94a3b8;font-size:14px}
       </div>
     </div>
 
-    <!-- Pack Quantity & COD Confirmation -->
+    <!-- PACK & COD DETAILS -->
     <div class="card">
       <div class="card-h">📦 पैक और पेमेंट विवरण</div>
       <div class="summary-box">
         <div>
           <div style="font-size:13.5px;font-weight:800;color:var(--navy)" id="sum-pname">Special Pack</div>
-          <div style="font-size:12px;color:var(--mut)">फ्री डिलीवरी पूरे भारत में</div>
+          <div style="font-size:12px;color:var(--mut)">100% सुरक्षित व सील्ड पैक</div>
         </div>
         <div class="qty-ctrl">
           <button type="button" class="qb" onclick="chgQty(-1)">−</button>
@@ -379,10 +376,10 @@ input::placeholder{color:#94a3b8;font-size:14px}
       </div>
     </div>
 
-    <!-- Trust Badges -->
+    <!-- TRUST BADGES (NO FREE DELIVERY CLAIM) -->
     <div class="trust-grid">
       <div class="t-item"><span class="t-ico">🤫</span>100% गुप्त<br>पैकेजिंग</div>
-      <div class="t-item"><span class="t-ico">🚚</span>पूरे भारत में<br>फ्री डिलीवरी</div>
+      <div class="t-item"><span class="t-ico">🚚</span>तेज़ और सुरक्षित<br>डिलीवरी</div>
       <div class="t-item"><span class="t-ico">💵</span>हाथ में लेकर<br>पैसे दें</div>
     </div>
 
@@ -409,8 +406,8 @@ input::placeholder{color:#94a3b8;font-size:14px}
         <div class="rc-row"><span class="rc-k">अनुमानित डिलीवरी</span><span class="rc-v" id="rc-deliv">—</span></div>
       </div>
 
-      <div style="background:#fefce8;border:1px solid #fde047;border-radius:10px;padding:10px;font-size:12.5px;color:#854d0e;font-weight:700">
-        📸 कृपया इस रसीद का स्क्रीनशॉट ले लें। डिलीवरी के समय कूरियर बॉय आपको कॉल करेगा।
+      <div style="background:#fefce8;border:1.5px solid #facc15;border-radius:10px;padding:12px;font-size:13px;color:#854d0e;font-weight:700;line-height:1.55">
+        📸 कृपया इस रसीद का स्क्रीनशॉट लेकर हमें व्हाट्सएप पर भेज दें।<br>डिलीवरी के समय कूरियर बॉय आपको कॉल करेगा।
       </div>
 
       <a id="wa-confirm-btn" class="wa-btn" href="#" target="_blank">💬 व्हाट्सएप पर ऑर्डर रसीद भेजें</a>
@@ -419,11 +416,11 @@ input::placeholder{color:#94a3b8;font-size:14px}
 
 </div>
 
-<!-- STICKY BOTTOM BAR (MOBILE) -->
+<!-- STICKY BOTTOM BAR -->
 <div class="sticky-bar" id="sticky-bar">
   <div class="sticky-in">
     <div class="st-price">
-      <div class="st-lbl">Cash on Delivery</div>
+      <div class="st-lbl" id="st-stock-lbl">🔥 सिर्फ 7 पैक्स बचे</div>
       <div class="st-val" id="st-total">₹699</div>
     </div>
     <button class="cta-btn st-btn" id="st-btn" onclick="placeOrder()">ऑर्डर कन्फर्म करें →</button>
@@ -443,30 +440,19 @@ input::placeholder{color:#94a3b8;font-size:14px}
 <div class="modal" id="err-modal">
   <div class="m-card">
     <div style="font-size:40px;margin-bottom:8px">⚠️</div>
-    <h3 id="em-title" style="font-size:18px;color:var(--navy);margin-bottom:6px">जानकारी अधूरी है</h3>
+    <h3 style="font-size:18px;color:var(--navy);margin-bottom:6px">जानकारी चेक करें</h3>
     <p id="em-msg" style="font-size:14px;color:var(--mut);line-height:1.5"></p>
     <button class="m-btn" onclick="document.getElementById('err-modal').classList.remove('on')">ठीक है</button>
   </div>
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════
-//  YAHAN APNA APPS SCRIPT WEB APP URL PASTE KAREIN
-// ═══════════════════════════════════════════════════════════
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0EMnoDP0dBxtNP-E8_28mxOJygtMR4mXCk5YztgR0tdn4oRtRdaS9JvM1aP_zUc-uTA/exec";
-
-// Read ?p=SKU from URL
+const SCRIPT_URL = (window.APP_CONFIG && window.APP_CONFIG.SCRIPT_URL) || "";
 const urlParams = new URLSearchParams(window.location.search);
 const SKU_CODE = (urlParams.get("p") || "").trim();
 
-var UNIT_PRICE = 699;
-var QTY = 1;
-var CITY = "";
-var STATE = "";
-var PROD_WA = "";
-var IS_TYPING = false;
+var UNIT_PRICE = 699, QTY = 1, CITY = "", STATE = "", PROD_WA = "", IS_TYPING = false;
 
-// Check if link has ?p= code
 if (!SKU_CODE) {
   document.getElementById("s-form").style.display = "none";
   document.getElementById("sticky-bar").style.display = "none";
@@ -476,12 +462,12 @@ if (!SKU_CODE) {
 }
 
 async function initCustomerPage() {
-  setDeliveryDate();
-  startTimer();
-  startStockTick();
+  setDeliveryDateAndCutoff();
+  startPersistentTimer();
+  startPersistentStock();
+  startLiveViewers();
   startFomoEngine();
 
-  // Fetch exact product details quietly in background
   try {
     const r = await fetch(SCRIPT_URL, {
       method: "POST",
@@ -502,7 +488,16 @@ async function initCustomerPage() {
   } catch (e) {}
 }
 
-function setDeliveryDate() {
+function setDeliveryDateAndCutoff() {
+  const now = new Date();
+  const istNow = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const hr = istNow.getHours();
+  if (hr >= 17) {
+    document.getElementById("cutoff-label").innerHTML = '<span class="live-dot"></span>कल सुबह के पहले डिस्पैच बैच के लिए समय:';
+  } else {
+    document.getElementById("cutoff-label").innerHTML = '<span class="live-dot"></span>आज ही डिस्पैच के लिए समय बचा है:';
+  }
+
   const dt = new Date();
   dt.setDate(dt.getDate() + 4);
   const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -525,7 +520,87 @@ function updatePriceUI() {
   document.getElementById("main-btn").textContent = "✅ ऑर्डर कन्फर्म करें (COD — ₹" + tot + ")";
 }
 
-// Live input checkmark animations
+// PERSISTENT TIMER (Never resets on refresh — valid for 6-hour session)
+function startPersistentTimer() {
+  const KEY_END = "co_timer_end_" + SKU_CODE;
+  const KEY_SET = "co_timer_set_" + SKU_CODE;
+  const now = Date.now();
+  let endTs = Number(localStorage.getItem(KEY_END) || 0);
+  let setTs = Number(localStorage.getItem(KEY_SET) || 0);
+
+  // Initialize only if first visit OR older than 6 hours
+  if (!endTs || (now - setTs) > 6 * 3600 * 1000) {
+    endTs = now + (11 * 60 + 54) * 1000;
+    localStorage.setItem(KEY_END, String(endTs));
+    localStorage.setItem(KEY_SET, String(now));
+  }
+
+  function render() {
+    const rem = Math.floor((endTs - Date.now()) / 1000);
+    if (rem <= 0) {
+      document.getElementById("timer-row").innerHTML =
+        '<span style="color:#b91c1c"><span class="live-dot"></span>आज का फाइनल डिस्पैच स्लॉट चालू है — जल्दी कन्फर्म करें</span>';
+      return;
+    }
+    const m = String(Math.floor(rem / 60)).padStart(2, "0");
+    const s = String(rem % 60).padStart(2, "0");
+    document.getElementById("fomo-timer").textContent = m + ":" + s;
+  }
+  render();
+  setInterval(render, 1000);
+}
+
+// PERSISTENT STOCK COUNT (Never jumps back to 7 on refresh)
+function startPersistentStock() {
+  const KEY_VAL = "co_stk_val_" + SKU_CODE;
+  const KEY_TS  = "co_stk_ts_" + SKU_CODE;
+  const now = Date.now();
+  let val = Number(localStorage.getItem(KEY_VAL) || 0);
+  let ts  = Number(localStorage.getItem(KEY_TS) || 0);
+
+  if (!val || (now - ts) > 6 * 3600 * 1000) {
+    val = 7;
+    localStorage.setItem(KEY_VAL, String(val));
+    localStorage.setItem(KEY_TS, String(now));
+  } else {
+    // Gently drop 1 pack per 2 mins elapsed while away, minimum 3
+    const minsAway = Math.floor((now - ts) / 120000);
+    if (minsAway > 0 && val > 3) {
+      val = Math.max(3, val - minsAway);
+      localStorage.setItem(KEY_VAL, String(val));
+      localStorage.setItem(KEY_TS, String(now));
+    }
+  }
+
+  function applyStock(v) {
+    document.getElementById("stock-cnt").textContent = v + " पैक्स";
+    document.getElementById("stock-fill").style.width = (v * 5.5) + "%";
+    document.getElementById("st-stock-lbl").textContent = "🔥 सिर्फ " + v + " पैक्स बचे";
+  }
+  applyStock(val);
+
+  setInterval(() => {
+    if (val > 3) {
+      val--;
+      localStorage.setItem(KEY_VAL, String(val));
+      localStorage.setItem(KEY_TS, String(Date.now()));
+      applyStock(val);
+    }
+  }, 45000);
+}
+
+// LIVE VIEWERS COUNTER
+function startLiveViewers() {
+  let v = 14 + Math.floor(Math.random() * 11);
+  document.getElementById("live-viewers").textContent = v + " लोग";
+  setInterval(() => {
+    const delta = Math.random() > 0.5 ? 1 : -1;
+    v = Math.max(11, Math.min(28, v + delta));
+    document.getElementById("live-viewers").textContent = v + " लोग";
+  }, 9000);
+}
+
+// LIVE INPUT VALIDATION + INDIAN MOBILE CHECK (6,7,8,9)
 function bindTick(id, tickId, checkFn) {
   const el = document.getElementById(id);
   const tk = document.getElementById(tickId);
@@ -536,18 +611,38 @@ function bindTick(id, tickId, checkFn) {
   });
 }
 bindTick("c-name", "tk-name", v => v.length >= 3);
-bindTick("c-phone", "tk-phone", v => /^\d{10}$/.test(v));
 bindTick("c-house", "tk-house", v => v.length >= 3);
 bindTick("c-colony", "tk-colony", v => v.length >= 3);
 bindTick("c-land", "tk-land", v => v.length >= 3);
 
-// Pause FOMO toast while user is typing
+// Strict Indian Mobile Validation
+document.getElementById("c-phone").addEventListener("input", function() {
+  this.value = this.value.replace(/\D/g, "").slice(0, 10);
+  const v = this.value;
+  const tk = document.getElementById("tk-phone");
+  const hint = document.getElementById("ph-hint");
+  const valid = /^[6-9]\d{9}$/.test(v);
+
+  this.classList.toggle("valid", valid);
+  tk.classList.toggle("show", valid);
+
+  if (v.length > 0 && !/^[6-9]/.test(v)) {
+    this.classList.add("bad");
+    hint.className = "hint err";
+    hint.textContent = "⚠️ सही भारतीय मोबाइल नंबर 6, 7, 8 या 9 से शुरू होता है";
+  } else {
+    this.classList.remove("bad");
+    hint.textContent = "";
+  }
+});
+
+// Pause FOMO toast while typing
 document.querySelectorAll("input").forEach(inp => {
   inp.addEventListener("focus", () => { IS_TYPING = true; document.getElementById("fomo-toast").classList.remove("show"); });
   inp.addEventListener("blur", () => { setTimeout(() => { IS_TYPING = false; }, 1200); });
 });
 
-// Pincode auto-fetch
+// Pincode Auto-Fetch
 var pTimer;
 document.getElementById("c-pin").addEventListener("input", function() {
   this.value = this.value.replace(/\D/g, "").slice(0, 6);
@@ -581,29 +676,6 @@ document.getElementById("c-pin").addEventListener("input", function() {
     hint.textContent = "";
   }
 });
-
-// Countdown Timer
-function startTimer() {
-  let secs = 718; // 11:58
-  setInterval(() => {
-    secs = secs > 45 ? secs - 1 : 718;
-    const m = String(Math.floor(secs / 60)).padStart(2, "0");
-    const s = String(secs % 60).padStart(2, "0");
-    document.getElementById("fomo-timer").textContent = m + ":" + s;
-  }, 1000);
-}
-
-// Stock bar gentle tick
-function startStockTick() {
-  let st = 7;
-  setInterval(() => {
-    if (st > 3) {
-      st--;
-      document.getElementById("stock-cnt").textContent = st + " पैक्स";
-      document.getElementById("stock-fill").style.width = (st * 5) + "%";
-    }
-  }, 24000);
-}
 
 // 80+ PAN-INDIA NON-REPEATING LIVE ORDER POPUPS
 const PEOPLE = [
@@ -639,7 +711,7 @@ function startFomoEngine() {
       return;
     }
     let unseen = PEOPLE.filter(p => !seen.includes(p[0]));
-    if (!unseen.length) return; // Never repeat any shown name to this customer
+    if (!unseen.length) return;
 
     const pick = unseen[Math.floor(Math.random() * unseen.length)];
     seen.push(pick[0]);
@@ -677,7 +749,6 @@ function launchConfetti() {
   }
 }
 
-// PLACE ORDER
 async function placeOrder() {
   const name = document.getElementById("c-name").value.trim();
   const phone = document.getElementById("c-phone").value.replace(/\D/g, "");
@@ -688,14 +759,13 @@ async function placeOrder() {
   const land = document.getElementById("c-land").value.trim();
 
   if (name.length < 2) return showErr("कृपया अपना पूरा नाम लिखें।");
-  if (phone.length !== 10) return showErr("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
+  if (!/^[6-9]\d{9}$/.test(phone)) return showErr("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर डालें (6, 7, 8 या 9 से शुरू)।");
   if (pin.length !== 6) return showErr("कृपया 6 अंकों का पिनकोड डालें।");
   if (!cs) return showErr("कृपया अपना शहर और राज्य लिखें।");
   if (house.length < 2) return showErr("कृपया मकान नं. / गली नंबर लिखें।");
   if (colony.length < 2) return showErr("कृपया गाँव / कॉलोनी का नाम लिखें।");
   if (land.length < 2) return showErr("कृपया पास की कोई बड़ी पहचान (मंदिर/स्कूल आदि) लिखें।");
 
-  // Client-side 5-minute duplicate guard
   const lastPh = localStorage.getItem("co_last_ph");
   const lastTs = Number(localStorage.getItem("co_last_ts") || 0);
   if (lastPh === phone && (Date.now() - lastTs) < 300000) {
@@ -720,9 +790,9 @@ async function placeOrder() {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         action: "createCustomerOrder",
-        sku: SKU_CODE, name: name, phone: phone, pincode: pin,
+        sku: SKU_CODE, name, phone, pincode: pin,
         city: finalCity, state: finalState,
-        house: house, colony: colony, landmark: land, qty: QTY
+        house, colony, landmark: land, qty: QTY
       })
     });
     const d = await r.json();
@@ -741,7 +811,6 @@ async function placeOrder() {
       document.getElementById("rc-phone").textContent = phone;
       document.getElementById("rc-amt").textContent = "₹" + d.cod_amount;
 
-      // Show WhatsApp button ONLY if configured in Sheet for this product
       const waNum = (d.whatsapp || PROD_WA || "").replace(/\D/g, "");
       if (waNum.length >= 10) {
         const msg = encodeURIComponent("Namaste, mera order confirm ho gaya hai.\nOrder ID: " + d.order_id + "\nName: " + name + "\nCOD: ₹" + d.cod_amount);
