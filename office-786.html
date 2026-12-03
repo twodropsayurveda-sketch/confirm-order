@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Owner Dispatch Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js?v=2"></script>
 <style>
 :root{
   --g:#1a6b3c; --gd:#0d3d22; --gold:#c8912a; --bg:#f4f6f4;
@@ -16,7 +17,7 @@ html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt)
 .screen{display:none;min-height:100vh;flex-direction:column}
 .screen.on{display:flex}
 
-/* LOGIN SCREEN */
+/* LOGIN */
 #s-login{
   align-items:center;justify-content:center;padding:20px;
   background:linear-gradient(155deg,#082012 0%,var(--gd) 55%,var(--g) 100%);
@@ -44,15 +45,13 @@ html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt)
 
 /* HEADER */
 .hdr{background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;padding:0 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.hdr-in{max-width:1020px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between}
+.hdr-in{max-width:1040px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between}
 .hdr-t{font-size:17px;font-weight:800}
 .hdr-d{font-size:11px;opacity:.75}
 .hout{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
 
-/* MAIN */
-.main{padding:14px;max-width:540px;margin:0 auto;width:100%;padding-bottom:40px}
+.main{padding:14px;max-width:540px;margin:0 auto;width:100%;padding-bottom:44px}
 
-/* STATS */
 .stats{
   background:linear-gradient(135deg,var(--gd),var(--g));border-radius:15px;
   padding:14px 10px;display:flex;justify-content:space-around;align-items:center;margin-bottom:14px;
@@ -64,7 +63,6 @@ html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt)
 .st-v.warn{color:#ffb74d}.st-v.gold{color:#facc15}
 .st-div{width:1px;height:32px;background:rgba(255,255,255,.16)}
 
-/* TABS */
 .tabs{
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
   background:#fff;border:1px solid var(--bdr);border-radius:12px;padding:4px;margin-bottom:15px;
@@ -77,21 +75,25 @@ html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt)
 .tbadge{background:#f59e0b;color:#fff;font-size:10px;padding:1px 5px;border-radius:8px;margin-left:2px}
 .tpane{display:none}.tpane.on{display:block}
 
-/* DESKTOP 2-COLUMN RESPONSIVE */
 .form-grid,.orders-grid{display:block}
 @media(min-width:780px){
-  .main{max-width:1020px;padding:20px}
+  .main{max-width:1040px;padding:20px}
   .tbtn{font-size:13.5px;min-height:44px}
   .form-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
   .orders-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .orders-grid .empty{grid-column:1 / -1}
 }
 
-/* CARDS */
 .card{background:#fff;border-radius:14px;padding:15px;margin-bottom:13px;border:1px solid var(--bdr);box-shadow:0 2px 10px rgba(0,0,0,.03)}
 .ai-card{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1.5px solid #c4b5fd}
 .stitle{font-size:11px;font-weight:800;color:var(--g);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid #edf2ed}
 .ai-card .stitle{color:var(--purp);border-bottom-color:#ddd6fe}
+
+.search-box{
+  width:100%;padding:11px 14px;border:1.5px solid var(--bdr);border-radius:11px;
+  font-size:15px;background:#fff;margin-bottom:12px;outline:none;font-family:inherit;
+}
+.search-box:focus{border-color:var(--g)}
 
 .fld{margin-bottom:11px}.fld:last-child{margin-bottom:0}
 .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -101,11 +103,10 @@ input,textarea,select{
   font-size:15px;font-family:inherit;background:#fafafa;color:var(--txt);outline:none;
 }
 input:focus,textarea:focus,select:focus{border-color:var(--g);background:#fff}
-textarea{min-height:68px;resize:vertical}
+textarea{min-height:66px;resize:vertical}
 .hint{font-size:12px;margin-top:4px;font-weight:600}
 .hint.ok{color:var(--g)}.hint.warn{color:#d97706}
 
-/* AI BUTTON */
 .ai-btn{
   width:100%;padding:12px;background:linear-gradient(135deg,#7c3aed,#5b21b6);
   color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;
@@ -113,7 +114,6 @@ textarea{min-height:68px;resize:vertical}
 }
 .ai-btn:disabled{opacity:.6;cursor:not-allowed}
 
-/* SKU & TOGGLE CARDS */
 .sku-grid{display:flex;flex-direction:column;gap:8px}
 .sku-opt{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -133,7 +133,6 @@ textarea{min-height:68px;resize:vertical}
 .tog.sel-pre{border-color:var(--blue);background:#eff6ff;color:var(--blue)}
 .sub-lbl{display:block;font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;margin:10px 0 6px}
 
-/* QTY & SUBMIT */
 .qty-row{display:flex;align-items:center;border:1.5px solid #d1d5db;border-radius:9px;overflow:hidden;background:#fafafa}
 .qb{width:48px;height:44px;border:none;background:#fff;font-size:20px;font-weight:800;color:var(--g);cursor:pointer}
 .qn{flex:1;text-align:center;font-size:20px;font-weight:800;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb}
@@ -149,10 +148,9 @@ textarea{min-height:68px;resize:vertical}
 
 .mall-btn{
   width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),#9a6d18);
-  color:#fff;border:none;border-radius:11px;font-size:14.5px;font-weight:800;cursor:pointer;margin-bottom:13px;
+  color:#fff;border:none;border-radius:11px;font-size:14.5px;font-weight:800;cursor:pointer;margin-bottom:12px;
 }
 
-/* ORDER CARDS */
 .ocard{
   background:#fff;border-radius:12px;padding:13px;margin-bottom:11px;
   border:1px solid var(--bdr);border-left:4px solid var(--g);display:flex;flex-direction:column;justify-content:space-between;
@@ -163,28 +161,35 @@ textarea{min-height:68px;resize:vertical}
 .oc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .oc-nm{font-weight:800;font-size:15px}
 .oc-tm{font-size:11px;color:#888}
-.badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;margin-right:4px}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;margin-right:4px;margin-bottom:2px}
 .b-cust{background:#dbeafe;color:#1d4ed8}
 .b-adm{background:#f3f4f6;color:#374151}
 .b-sku{background:#fef3c7;color:#92400e}
 .oc-wb{font-size:12px;font-weight:700;color:var(--g);margin-top:4px}
 .oc-wb.pend{color:#d97706}
-.oc-m{font-size:12.5px;color:#4b5563;margin-top:4px;line-height:1.4}
+.oc-m{font-size:12.5px;color:#4b5563;margin-top:4px;line-height:1.45}
+.ph-link{color:#0f172a;font-weight:700;text-decoration:none;border-bottom:1px dashed #94a3b8}
+.wa-chip{
+  display:inline-block;background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;
+  padding:1px 7px;border-radius:5px;text-decoration:none;margin-left:5px;
+}
 .oc-act{display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed #e5e7eb;flex-wrap:wrap}
-.abtn{padding:8px 10px;border-radius:8px;border:none;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;min-height:36px}
+.abtn{padding:8px 10px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;min-height:36px}
 .ab-man{flex:1;background:var(--g);color:#fff}
+.ab-ed{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
 .ab-ai{background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd}
 .ab-del{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
-.ab-cp{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.ab-cp{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;flex:1}
 .ab-def{background:#fefce8;color:#a16207;border:1px solid #fde047}
 .abtn:disabled{opacity:.55;cursor:not-allowed}
 
 .empty{text-align:center;padding:40px 16px;color:#9ca3af;background:#fff;border-radius:12px;border:1px dashed var(--bdr)}
 
-/* POPUP */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:18px}
+/* POPUP & EDIT MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:999;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
 .overlay.on{display:flex}
-.pcard{background:#fff;border-radius:18px;padding:24px 20px;max-width:350px;width:100%;text-align:center}
+.pcard{background:#fff;border-radius:18px;padding:24px 20px;max-width:360px;width:100%;text-align:center}
+.ecard{background:#fff;border-radius:18px;padding:18px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;text-align:left}
 .wbbox{background:#ecfdf5;border:2px solid var(--g);border-radius:10px;padding:10px;margin:12px 0;font-size:18px;font-weight:800;color:var(--g);word-break:break-all}
 .pcls{width:100%;padding:12px;background:var(--g);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:middle;margin-right:6px}
@@ -240,11 +245,10 @@ textarea{min-height:68px;resize:vertical}
       <button class="tbtn" id="tb-sku" onclick="swTab('sku')">🏷️ SKUs</button>
     </div>
 
-    <!-- TAB 1: NEW ORDER + AI MAGIC ADDRESS FIXER -->
+    <!-- TAB 1: NEW ORDER + AI MAGIC FIXER -->
     <div class="tpane on" id="tp-new">
       <div class="form-grid">
         <div>
-          <!-- AI MAGIC FIXER -->
           <div class="card ai-card">
             <div class="stitle">✨ AI Magic Address Fixer (Free Gemini)</div>
             <textarea id="ai-raw" placeholder="Customer ka adhura / ulta-seedha WhatsApp message ya address yahan paste karein (bina pincode ke bhi chalega)..."></textarea>
@@ -252,7 +256,6 @@ textarea{min-height:68px;resize:vertical}
             <div class="hint" id="ai-hint"></div>
           </div>
 
-          <!-- CUSTOMER & ADDRESS -->
           <div class="card">
             <div class="stitle">👤 Customer & Delivery Address</div>
             <div class="fld-row">
@@ -273,13 +276,11 @@ textarea{min-height:68px;resize:vertical}
         </div>
 
         <div>
-          <!-- DYNAMIC SKU LIST -->
           <div class="card">
             <div class="stitle">🏷️ Product / SKU (Default Auto-Selected)</div>
             <div class="sku-grid" id="sku-picker">Loading SKUs...</div>
           </div>
 
-          <!-- PACKAGING TYPE & SIZE -->
           <div class="card">
             <div class="stitle">📦 Packaging & Size</div>
             <span class="sub-lbl" style="margin-top:0">1. Material</span>
@@ -294,7 +295,6 @@ textarea{min-height:68px;resize:vertical}
             </div>
           </div>
 
-          <!-- PAYMENT & QTY -->
           <div class="card">
             <div class="stitle">💳 Payment & Quantity</div>
             <div class="tog-row" style="margin-bottom:10px">
@@ -329,6 +329,7 @@ textarea{min-height:68px;resize:vertical}
 
     <!-- TAB 2: PENDING ORDERS -->
     <div class="tpane" id="tp-pend">
+      <input type="text" class="search-box" id="pend-search" placeholder="🔍 Naam, Phone, Order ID ya City se search karein..." oninput="renderPendingList()">
       <div id="mall-wrap" style="display:none">
         <button class="mall-btn" id="mall-btn" onclick="doManifestAll()">🚀 Manifest All Pending Orders to Delhivery</button>
       </div>
@@ -337,15 +338,19 @@ textarea{min-height:68px;resize:vertical}
 
     <!-- TAB 3: TODAY'S ORDERS -->
     <div class="tpane" id="tp-today">
+      <input type="text" class="search-box" id="today-search" placeholder="🔍 Naam, Phone, Waybill ya City se search karein..." oninput="renderTodayList()">
       <div id="olist" class="orders-grid"></div>
     </div>
 
-    <!-- TAB 4: DYNAMIC PRODUCT / SKU MANAGER -->
+    <!-- TAB 4: DYNAMIC SKU MANAGER -->
     <div class="tpane" id="tp-sku">
       <div class="form-grid">
         <div class="card">
           <div class="stitle">➕ Naya Product / SKU Add Karein (Zero Coding)</div>
-          <div class="fld"><label>Delhivery SKU Code *</label><input type="text" id="ns-code" placeholder="Jaise: 414418"></div>
+          <div class="fld-row">
+            <div class="fld"><label>Delhivery SKU Code *</label><input type="text" id="ns-code" placeholder="Jaise: 414418"></div>
+            <div class="fld"><label>Order ID Prefix *</label><input type="text" id="ns-pref" placeholder="Jaise: TS / ANTI / KJ"></div>
+          </div>
           <div class="fld"><label>Delhivery Product Name (Exact) *</label><input type="text" id="ns-dname" placeholder="Jaise: KESH JADI SHAMPOO"></div>
           <div class="fld"><label>Customer Page Display Name *</label><input type="text" id="ns-cname" placeholder="Jaise: Herbal Hair Pack"></div>
           <div class="fld-row">
@@ -376,7 +381,54 @@ textarea{min-height:68px;resize:vertical}
   </div>
 </div>
 
-<!-- POPUP -->
+<!-- EDIT PENDING ORDER MODAL -->
+<div class="overlay" id="edit-modal">
+  <div class="ecard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e5e7eb">
+      <h3 style="font-size:17px;color:var(--gd)">✏️ Order Edit Karein</h3>
+      <button onclick="closeEdit()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#666">✕</button>
+    </div>
+    <input type="hidden" id="e-oid">
+    <div class="fld-row">
+      <div class="fld"><label>Customer Name</label><input type="text" id="e-name"></div>
+      <div class="fld"><label>Phone (10 Digit)</label><input type="tel" id="e-phone" maxlength="10" inputmode="numeric"></div>
+    </div>
+    <div class="fld"><label>Full Address</label><textarea id="e-addr"></textarea></div>
+    <div class="fld-row">
+      <div class="fld"><label>Pincode</label><input type="tel" id="e-pin" maxlength="6" inputmode="numeric"></div>
+      <div class="fld"><label>City</label><input type="text" id="e-city"></div>
+    </div>
+    <div class="fld-row">
+      <div class="fld"><label>State</label><input type="text" id="e-state"></div>
+      <div class="fld"><label>Product / SKU</label><select id="e-sku"></select></div>
+    </div>
+    <div class="fld-row">
+      <div class="fld">
+        <label>Material</label>
+        <select id="e-mat"><option value="cardboard">Cardboard</option><option value="flyer">Flyer</option></select>
+      </div>
+      <div class="fld">
+        <label>Box Size</label>
+        <select id="e-sz"><option value="18x18x5">18x18x5</option><option value="13x13x5">13x13x5</option></select>
+      </div>
+    </div>
+    <div class="fld-row">
+      <div class="fld">
+        <label>Payment Mode</label>
+        <select id="e-pay" onchange="toggleEditPay()"><option value="COD">COD</option><option value="Prepaid">Prepaid</option></select>
+      </div>
+      <div class="fld"><label>Quantity</label><input type="number" id="e-qty" min="1" max="10"></div>
+    </div>
+    <div class="fld-row">
+      <div class="fld" id="e-cod-wrap"><label>COD Amount (₹)</label><input type="number" id="e-cod"></div>
+      <div class="fld" id="e-pre-wrap" style="display:none"><label>Prepaid Amount (₹)</label><input type="number" id="e-pre"></div>
+      <div class="fld"><label>Notes</label><input type="text" id="e-notes" placeholder="Optional"></div>
+    </div>
+    <button class="sbtn" id="e-save-btn" onclick="saveEditOrder()" style="margin-top:8px">💾 Changes Save Karein</button>
+  </div>
+</div>
+
+<!-- ALERT POPUP -->
 <div class="overlay" id="pop">
   <div class="pcard">
     <div id="p-ico" style="font-size:42px;margin-bottom:6px">✅</div>
@@ -388,14 +440,11 @@ textarea{min-height:68px;resize:vertical}
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════
-//  YAHAN APNA APPS SCRIPT WEB APP URL PASTE KAREIN
-// ═══════════════════════════════════════════════════════════
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0EMnoDP0dBxtNP-E8_28mxOJygtMR4mXCk5YztgR0tdn4oRtRdaS9JvM1aP_zUc-uTA/exec";
+const SCRIPT_URL = (window.APP_CONFIG && window.APP_CONFIG.SCRIPT_URL) || "";
 
 var AUTH_ID = localStorage.getItem("adm_id") || "";
 var AUTH_PW = localStorage.getItem("adm_pw") || "";
-var PRODUCTS = [];
+var PRODUCTS = [], PENDING_CACHE = [], TODAY_CACHE = [], TODAY_DATE_STR = "";
 var DOMAIN = "https://confirmorder.site";
 var selSku = "", selPrice = 699, pkgMat = "cardboard", pkgSz = "18x18x5", payMode = "COD", qty = 1;
 
@@ -404,6 +453,9 @@ function esc(s) {
 }
 
 async function api(action, payload = {}) {
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf("http") === -1) {
+    throw new Error("config.js mein apna Apps Script Web App URL paste karein.");
+  }
   const r = await fetch(SCRIPT_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -455,8 +507,7 @@ function doLogout() {
 }
 
 function initApp() {
-  const n = new Date();
-  document.getElementById("hdate").textContent = n.toDateString();
+  document.getElementById("hdate").textContent = new Date().toDateString();
   loadProducts();
   loadStats();
 }
@@ -496,7 +547,7 @@ function renderSkuPicker() {
   box.innerHTML = PRODUCTS.map(p =>
     '<div class="sku-opt' + (p.sku === selSku ? ' sel' : '') + '" onclick="pickSku(\'' + esc(p.sku) + '\')">' +
       '<div><div class="sku-nm">' + esc(p.delhiveryName) + (p.isDefault ? ' ⭐' : '') + '</div>' +
-      '<div class="sku-cd">SKU: ' + esc(p.sku) + ' • Display: ' + esc(p.displayName) + '</div></div>' +
+      '<div class="sku-cd">SKU: ' + esc(p.sku) + ' • Prefix: <b>' + esc(p.prefix) + '</b> • ' + esc(p.displayName) + '</div></div>' +
       '<div class="sku-pr">₹' + p.price + '</div>' +
     '</div>'
   ).join("");
@@ -519,20 +570,20 @@ function renderSkuManager() {
     return '<div class="ocard" style="margin-bottom:10px">' +
       '<div>' +
         '<div class="oc-nm">' + esc(p.delhiveryName) + (p.isDefault ? ' <span class="badge b-sku">DEFAULT</span>' : '') + '</div>' +
-        '<div class="oc-m">SKU: <b>' + esc(p.sku) + '</b> • Customer Name: ' + esc(p.displayName) + ' • ₹' + p.price + '</div>' +
+        '<div class="oc-m">SKU: <b>' + esc(p.sku) + '</b> • Prefix: <b>' + esc(p.prefix) + '</b> • Display: ' + esc(p.displayName) + ' • ₹' + p.price + '</div>' +
         '<div class="oc-m" style="color:#2563eb;word-break:break-all">🔗 ' + esc(link) + '</div>' +
       '</div>' +
       '<div class="oc-act">' +
-        '<button class="abtn ab-cp" onclick="copyLink(\'' + esc(link) + '\')">📋 Copy WhatsApp Link</button>' +
-        (!p.isDefault ? '<button class="abtn ab-def" onclick="makeDefSku(\'' + esc(p.sku) + '\')">⭐ Set Default</button>' : '') +
+        '<button class="abtn ab-cp" onclick="copyText(\'' + esc(link) + '\', \'WhatsApp Link Copied!\')">📋 Copy Link</button>' +
+        (!p.isDefault ? '<button class="abtn ab-def" onclick="makeDefSku(\'' + esc(p.sku) + '\')">⭐ Default</button>' : '') +
         '<button class="abtn ab-del" onclick="delSku(\'' + esc(p.sku) + '\')">🗑️</button>' +
       '</div>' +
     '</div>';
   }).join("");
 }
 
-function copyLink(link) {
-  navigator.clipboard.writeText(link).then(() => popup("📋", "Link Copied!", "", "WhatsApp par paste karke customer ko bhej dein:<br><br><b>" + esc(link) + "</b>"));
+function copyText(txt, title) {
+  navigator.clipboard.writeText(txt).then(() => popup("📋", title || "Copied!", "", "<div style='text-align:left;white-space:pre-line;font-size:12.5px'>" + esc(txt) + "</div>"));
 }
 
 async function saveNewSku() {
@@ -541,6 +592,7 @@ async function saveNewSku() {
   try {
     const d = await api("addProduct", {
       sku: document.getElementById("ns-code").value.trim(),
+      prefix: document.getElementById("ns-pref").value.trim(),
       delhiveryName: document.getElementById("ns-dname").value.trim(),
       displayName: document.getElementById("ns-cname").value.trim(),
       price: document.getElementById("ns-price").value,
@@ -550,7 +602,7 @@ async function saveNewSku() {
     });
     btn.disabled = false; btn.textContent = "➕ Add SKU & Generate Link";
     if (d.success) {
-      ["ns-code","ns-dname","ns-cname","ns-wa"].forEach(i => document.getElementById(i).value = "");
+      ["ns-code","ns-pref","ns-dname","ns-cname","ns-wa"].forEach(i => document.getElementById(i).value = "");
       loadProducts();
       popup("✅", "Naya SKU Add Ho Gaya!", "", "Ab aap iska WhatsApp customer link copy kar sakte hain.");
     } else popup("⚠️", "Error", "", d.message);
@@ -560,11 +612,7 @@ async function saveNewSku() {
   }
 }
 
-async function makeDefSku(sku) {
-  await api("setDefaultProduct", { sku });
-  loadProducts();
-}
-
+async function makeDefSku(sku) { await api("setDefaultProduct", { sku }); loadProducts(); }
 async function delSku(sku) {
   if (!confirm("Kya is SKU ko remove karna hai?")) return;
   const d = await api("deleteProduct", { sku });
@@ -619,7 +667,7 @@ async function runAiFix() {
       if (a.city) document.getElementById("f-city").value = a.city;
       if (a.state) document.getElementById("f-state").value = a.state;
       hint.className = a.pinVerified ? "hint ok" : "hint warn";
-      hint.textContent = a.pinVerified ? "✅ Address clean ho gaya + India Post Pincode Verified!" : "⚠️ Address clean hua — Pincode ek baar check kar lein";
+      hint.textContent = d.note || (a.pinVerified ? "✅ Address clean ho gaya + India Post Pincode Verified!" : "⚠️ Address clean hua — Pincode check kar lein");
     } else {
       hint.className = "hint warn"; hint.textContent = "⚠️ " + ((d && d.message) || "AI fix fail");
     }
@@ -629,33 +677,37 @@ async function runAiFix() {
   }
 }
 
-// PINCODE AUTO-FILL
-var pTimer;
-document.getElementById("f-pin").addEventListener("input", function() {
-  clearTimeout(pTimer);
-  const pin = this.value.replace(/\D/g, "");
-  const h = document.getElementById("pin-hint");
-  h.textContent = "";
-  if (pin.length === 6) {
-    h.textContent = "Checking...";
-    pTimer = setTimeout(async () => {
-      try {
-        const r = await fetch("https://api.postalpincode.in/pincode/" + pin);
-        const j = await r.json();
-        if (j && j[0].Status === "Success") {
-          const po = j[0].PostOffice[0];
-          document.getElementById("f-city").value = po.District;
-          document.getElementById("f-state").value = po.State;
-          h.className = "hint ok"; h.textContent = "✅ " + po.District + ", " + po.State;
-          return;
-        }
-      } catch (e) {}
-      h.className = "hint warn"; h.textContent = "⚠️ Pincode nahi mila";
-    }, 350);
-  }
-});
+// PINCODE AUTO-FILL (Both New Form & Edit Modal)
+function wirePincode(pinId, cityId, stateId, hintId) {
+  let tm;
+  document.getElementById(pinId).addEventListener("input", function() {
+    clearTimeout(tm);
+    const pin = this.value.replace(/\D/g, "");
+    const h = hintId ? document.getElementById(hintId) : null;
+    if (h) h.textContent = "";
+    if (pin.length === 6) {
+      if (h) h.textContent = "Checking...";
+      tm = setTimeout(async () => {
+        try {
+          const r = await fetch("https://api.postalpincode.in/pincode/" + pin);
+          const j = await r.json();
+          if (j && j[0].Status === "Success") {
+            const po = j[0].PostOffice[0];
+            document.getElementById(cityId).value = po.District;
+            document.getElementById(stateId).value = po.State;
+            if (h) { h.className = "hint ok"; h.textContent = "✅ " + po.District + ", " + po.State; }
+            return;
+          }
+        } catch (e) {}
+        if (h) { h.className = "hint warn"; h.textContent = "⚠️ Pincode nahi mila"; }
+      }, 300);
+    }
+  });
+}
+wirePincode("f-pin", "f-city", "f-state", "pin-hint");
+wirePincode("e-pin", "e-city", "e-state", null);
 
-// SAVE ADMIN ORDER (PENDING)
+// SAVE ADMIN ORDER
 async function saveAdminOrder() {
   const name = document.getElementById("f-name").value.trim();
   const phone = document.getElementById("f-phone").value.replace(/\D/g, "");
@@ -694,7 +746,7 @@ async function saveAdminOrder() {
   }
 }
 
-// STATS, PENDING & MANIFEST
+// STATS, PENDING, EDIT & MANIFEST
 async function loadStats() {
   try {
     const d = await api("getStats");
@@ -715,48 +767,143 @@ async function loadPending() {
   document.getElementById("mall-wrap").style.display = "none";
   try {
     const d = await api("getPendingOrders");
-    const all = d.orders || [];
-    if (!all.length) { list.innerHTML = '<div class="empty">✅ Koi pending order nahi hai!</div>'; return; }
-    document.getElementById("mall-wrap").style.display = "block";
-    list.innerHTML = all.slice().reverse().map(o => {
-      const isCust = o.source === "Customer";
-      return '<div class="ocard pend">' +
-        '<div>' +
-          '<div class="oc-top"><div class="oc-nm">' + esc(o.name) + '</div><div class="oc-tm">' + esc(o.rawDate) + ' • ' + esc(o.time) + '</div></div>' +
-          '<div style="margin-top:4px">' +
-            '<span class="badge ' + (isCust ? 'b-cust' : 'b-adm') + '">' + (isCust ? '🌐 Customer Order' : '👤 Admin Order') + '</span>' +
-            '<span class="badge b-sku">🏷️ ' + esc(o.sku) + '</span>' +
-          '</div>' +
-          '<div class="oc-wb pend">⏳ ' + esc(o.orderId) + '</div>' +
-          '<div class="oc-m">📞 ' + esc(o.phone) + ' | 📍 ' + esc(o.city) + ' (' + esc(o.pincode) + ') | Qty: ' + o.qty + '</div>' +
-          '<div class="oc-m">🏠 ' + esc(o.address) + '</div>' +
-          '<div class="oc-m">' + (o.payment === "Prepaid" ? '🔵 Prepaid ₹' + o.total : '🟢 COD ₹' + o.cod) + ' | 📦 ' + esc(o.pkg) + '</div>' +
-          (o.notes ? '<div class="oc-m">📝 ' + esc(o.notes) + '</div>' : '') +
-        '</div>' +
-        '<div class="oc-act">' +
-          '<button class="abtn ab-ai" id="aib-' + esc(o.orderId) + '" onclick="fixPendAddr(\'' + esc(o.orderId) + '\')">✨ AI Fix</button>' +
-          '<button class="abtn ab-man" id="mb-' + esc(o.orderId) + '" onclick="manOne(\'' + esc(o.orderId) + '\')">🚀 Manifest</button>' +
-          '<button class="abtn ab-del" onclick="canOne(\'' + esc(o.orderId) + '\')">🗑️</button>' +
-        '</div>' +
-      '</div>';
-    }).join("");
+    PENDING_CACHE = (d.orders || []).slice().reverse();
+    renderPendingList();
   } catch (e) { list.innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; }
+}
+
+function renderPendingList() {
+  const list = document.getElementById("plist");
+  const q = (document.getElementById("pend-search").value || "").trim().toLowerCase();
+  const filtered = PENDING_CACHE.filter(o => {
+    if (!q) return true;
+    return (o.name + " " + o.phone + " " + o.orderId + " " + o.city + " " + o.sku).toLowerCase().indexOf(q) !== -1;
+  });
+
+  document.getElementById("mall-wrap").style.display = PENDING_CACHE.length ? "block" : "none";
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">' + (q ? '🔍 Koi match nahi mila' : '✅ Koi pending order nahi hai!') + '</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(o => {
+    const isCust = o.source === "Customer";
+    const phClean = String(o.phone || "").replace(/\D/g, "");
+    const waUrl = "https://wa.me/" + (phClean.length === 10 ? "91" + phClean : phClean);
+    return '<div class="ocard pend">' +
+      '<div>' +
+        '<div class="oc-top"><div class="oc-nm">' + esc(o.name) + '</div><div class="oc-tm">' + esc(o.rawDate) + ' • ' + esc(o.time) + '</div></div>' +
+        '<div style="margin-top:4px">' +
+          '<span class="badge ' + (isCust ? 'b-cust' : 'b-adm') + '">' + (isCust ? '🌐 Customer Order' : '👤 Admin Order') + '</span>' +
+          '<span class="badge b-sku">🏷️ ' + esc(o.sku) + '</span>' +
+        '</div>' +
+        '<div class="oc-wb pend">⏳ ' + esc(o.orderId) + '</div>' +
+        '<div class="oc-m">📞 <a class="ph-link" href="tel:' + esc(phClean) + '">' + esc(phClean) + '</a>' +
+          '<a class="wa-chip" href="' + waUrl + '" target="_blank">💬 WA</a> &nbsp;|&nbsp; 📍 ' + esc(o.city) + ' (' + esc(o.pincode) + ') | Qty: ' + o.qty + '</div>' +
+        '<div class="oc-m">🏠 ' + esc(o.address) + '</div>' +
+        '<div class="oc-m">' + (o.payment === "Prepaid" ? '🔵 Prepaid ₹' + o.total : '🟢 COD ₹' + o.cod) + ' | 📦 ' + esc(o.pkg) + '</div>' +
+        (o.notes ? '<div class="oc-m">📝 ' + esc(o.notes) + '</div>' : '') +
+      '</div>' +
+      '<div class="oc-act">' +
+        '<button class="abtn ab-ed" onclick="openEdit(\'' + esc(o.orderId) + '\')">✏️ Edit</button>' +
+        '<button class="abtn ab-ai" id="aib-' + esc(o.orderId) + '" onclick="fixPendAddr(\'' + esc(o.orderId) + '\')">✨ AI</button>' +
+        '<button class="abtn ab-man" id="mb-' + esc(o.orderId) + '" onclick="manOne(\'' + esc(o.orderId) + '\')">🚀 Manifest</button>' +
+        '<button class="abtn ab-del" onclick="canOne(\'' + esc(o.orderId) + '\')">🗑️</button>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+// EDIT PENDING ORDER MODAL LOGIC
+function openEdit(oid) {
+  const o = PENDING_CACHE.find(x => x.orderId === oid);
+  if (!o) return;
+  document.getElementById("e-oid").value = o.orderId;
+  document.getElementById("e-name").value = o.name;
+  document.getElementById("e-phone").value = o.phone;
+  document.getElementById("e-addr").value = o.address;
+  document.getElementById("e-pin").value = o.pincode;
+  document.getElementById("e-city").value = o.city;
+  document.getElementById("e-state").value = o.state;
+  document.getElementById("e-qty").value = o.qty || 1;
+  document.getElementById("e-notes").value = o.notes || "";
+
+  // Populate SKU dropdown
+  const skuSel = document.getElementById("e-sku");
+  const curSkuCode = String(o.sku || "").split(" - ")[0].trim();
+  skuSel.innerHTML = PRODUCTS.map(p =>
+    '<option value="' + esc(p.sku) + '"' + (p.sku === curSkuCode ? ' selected' : '') + '>' + esc(p.sku + ' - ' + p.delhiveryName) + '</option>'
+  ).join("");
+
+  const pkgL = String(o.pkg || "").toLowerCase();
+  document.getElementById("e-mat").value = pkgL.indexOf("flyer") !== -1 ? "flyer" : "cardboard";
+  document.getElementById("e-sz").value = pkgL.indexOf("13x13x5") !== -1 ? "13x13x5" : "18x18x5";
+
+  document.getElementById("e-pay").value = o.payment === "Prepaid" ? "Prepaid" : "COD";
+  document.getElementById("e-cod").value = o.cod || 699;
+  document.getElementById("e-pre").value = o.total || 699;
+  toggleEditPay();
+
+  document.getElementById("edit-modal").classList.add("on");
+}
+
+function toggleEditPay() {
+  const isPre = document.getElementById("e-pay").value === "Prepaid";
+  document.getElementById("e-cod-wrap").style.display = isPre ? "none" : "block";
+  document.getElementById("e-pre-wrap").style.display = isPre ? "block" : "none";
+}
+
+function closeEdit() { document.getElementById("edit-modal").classList.remove("on"); }
+
+async function saveEditOrder() {
+  const btn = document.getElementById("e-save-btn");
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Updating...';
+  try {
+    const d = await api("updatePendingOrder", {
+      orderId: document.getElementById("e-oid").value,
+      name: document.getElementById("e-name").value.trim(),
+      phone: document.getElementById("e-phone").value.trim(),
+      address: document.getElementById("e-addr").value.trim(),
+      pincode: document.getElementById("e-pin").value.trim(),
+      city: document.getElementById("e-city").value.trim(),
+      state: document.getElementById("e-state").value.trim(),
+      sku: document.getElementById("e-sku").value,
+      pkgType: document.getElementById("e-mat").value,
+      pkgSize: document.getElementById("e-sz").value,
+      paymentMode: document.getElementById("e-pay").value,
+      qty: document.getElementById("e-qty").value,
+      codAmount: document.getElementById("e-cod").value,
+      prepaidAmount: document.getElementById("e-pre").value,
+      notes: document.getElementById("e-notes").value.trim()
+    });
+    btn.disabled = false; btn.textContent = "💾 Changes Save Karein";
+    if (d.success) {
+      closeEdit();
+      loadPending(); loadStats();
+      popup("✅", "Order Update Ho Gaya!", "", "Google Sheet aur Pending Queue mein changes save ho gaye hain.");
+    } else popup("⚠️", "Update Fail", "", d.message);
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "💾 Changes Save Karein";
+    popup("⚠️", "Error", "", e.message);
+  }
 }
 
 async function fixPendAddr(oid) {
   const b = document.getElementById("aib-" + oid);
-  if (b) { b.disabled = true; b.textContent = "⏳ Fixing..."; }
+  if (b) { b.disabled = true; b.textContent = "⏳..."; }
   try {
     const d = await api("fixPendingOrderAddress", { orderId: oid });
     if (d.success) {
       loadPending();
-      popup("✨", "Address AI Se Sahi Ho Gaya!", "", "<b>Clean Address:</b> " + esc(d.data.address) + "<br><b>Pincode:</b> " + esc(d.data.pincode) + " (" + esc(d.data.city) + ")");
+      popup("✨", "Address AI Se Sahi Ho Gaya!", "",
+        (d.note ? "<div style='color:#d97706;margin-bottom:6px'>" + esc(d.note) + "</div>" : "") +
+        "<b>Clean Address:</b> " + esc(d.data.address) + "<br><b>Pincode:</b> " + esc(d.data.pincode) + " (" + esc(d.data.city) + ")");
     } else {
-      if (b) { b.disabled = false; b.textContent = "✨ AI Fix"; }
+      if (b) { b.disabled = false; b.textContent = "✨ AI"; }
       popup("⚠️", "AI Fix Fail", "", d.message);
     }
   } catch (e) {
-    if (b) { b.disabled = false; b.textContent = "✨ AI Fix"; }
+    if (b) { b.disabled = false; b.textContent = "✨ AI"; }
     popup("⚠️", "Error", "", e.message);
   }
 }
@@ -800,26 +947,54 @@ async function canOne(oid) {
   if (d.success) { loadPending(); loadStats(); }
 }
 
+// TODAY'S ORDERS + 1-CLICK TRACKING COPY
 async function loadToday() {
   const list = document.getElementById("olist");
   list.innerHTML = '<div class="empty">Loading...</div>';
   try {
     const d = await api("getOrdersToday");
-    const all = (d.orders || []).filter(o => o.rawDate === d.todayDate);
-    if (!all.length) { list.innerHTML = '<div class="empty">📭 Aaj koi order nahi hai</div>'; return; }
-    list.innerHTML = all.slice().reverse().map(o => {
-      const isP = o.status === "Pending";
-      return '<div class="ocard ' + (isP ? 'pend' : (o.payment === 'Prepaid' ? 'pre' : '')) + '">' +
-        '<div>' +
-          '<div class="oc-top"><div class="oc-nm">' + esc(o.name) + '</div><div class="oc-tm">' + esc(o.time) + '</div></div>' +
-          '<div class="oc-wb ' + (isP ? 'pend' : '') + '">' + (isP ? '⏳ Pending (' + esc(o.orderId) + ')' : '📦 Waybill: ' + esc(o.waybill)) + '</div>' +
-          '<div style="margin-top:4px"><span class="badge b-sku">🏷️ ' + esc(o.sku) + '</span></div>' +
-          '<div class="oc-m">📞 ' + esc(o.phone) + ' | 📍 ' + esc(o.city) + ' ' + esc(o.pincode) + ' | Qty: ' + o.qty + '</div>' +
-          '<div class="oc-m">' + (o.payment === "Prepaid" ? '🔵 Prepaid' : '🟢 COD ₹' + o.cod) + ' | 📦 ' + esc(o.pkg) + '</div>' +
-        '</div>' +
-      '</div>';
-    }).join("");
+    TODAY_DATE_STR = d.todayDate || "";
+    TODAY_CACHE = (d.orders || []).filter(o => o.rawDate === TODAY_DATE_STR).slice().reverse();
+    renderTodayList();
   } catch (e) { list.innerHTML = '<div class="empty">⚠️ ' + esc(e.message) + '</div>'; }
+}
+
+function renderTodayList() {
+  const list = document.getElementById("olist");
+  const q = (document.getElementById("today-search").value || "").trim().toLowerCase();
+  const filtered = TODAY_CACHE.filter(o => {
+    if (!q) return true;
+    return (o.name + " " + o.phone + " " + o.orderId + " " + o.waybill + " " + o.city).toLowerCase().indexOf(q) !== -1;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">' + (q ? '🔍 Koi match nahi mila' : '📭 Aaj koi order nahi hai') + '</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(o => {
+    const isP = o.status === "Pending";
+    const phClean = String(o.phone || "").replace(/\D/g, "");
+    const waUrl = "https://wa.me/" + (phClean.length === 10 ? "91" + phClean : phClean);
+    return '<div class="ocard ' + (isP ? 'pend' : (o.payment === 'Prepaid' ? 'pre' : '')) + '">' +
+      '<div>' +
+        '<div class="oc-top"><div class="oc-nm">' + esc(o.name) + '</div><div class="oc-tm">' + esc(o.time) + '</div></div>' +
+        '<div class="oc-wb ' + (isP ? 'pend' : '') + '">' + (isP ? '⏳ Pending (' + esc(o.orderId) + ')' : '📦 Waybill: ' + esc(o.waybill)) + '</div>' +
+        '<div style="margin-top:4px"><span class="badge b-sku">🏷️ ' + esc(o.sku) + '</span></div>' +
+        '<div class="oc-m">📞 <a class="ph-link" href="tel:' + esc(phClean) + '">' + esc(phClean) + '</a>' +
+          '<a class="wa-chip" href="' + waUrl + '" target="_blank">💬 WA</a> | 📍 ' + esc(o.city) + ' ' + esc(o.pincode) + ' | Qty: ' + o.qty + '</div>' +
+        '<div class="oc-m">' + (o.payment === "Prepaid" ? '🔵 Prepaid' : '🟢 COD ₹' + o.cod) + ' | 📦 ' + esc(o.pkg) + '</div>' +
+      '</div>' +
+      (!isP && o.waybill ? '<div class="oc-act"><button class="abtn ab-cp" onclick="copyTrack(\'' + esc(o.orderId) + '\')">📋 Copy Tracking Message</button></div>' : '') +
+    '</div>';
+  }).join("");
+}
+
+function copyTrack(oid) {
+  const o = TODAY_CACHE.find(x => x.orderId === oid);
+  if (!o) return;
+  const msg = "Namaste " + o.name + " ji,\nAapka parcel dispatch ho gaya hai!\n\nOrder ID: " + o.orderId + "\nTracking / Waybill: " + o.waybill + "\nTrack Link: https://www.delhivery.com/track/package/" + o.waybill + "\n\nDhanyavaad!";
+  copyText(msg, "Tracking Message Copied!");
 }
 
 function popup(ico, ttl, wb, msg) {
